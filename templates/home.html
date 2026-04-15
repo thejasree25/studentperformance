@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+/* SLIDER */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    animation: slide 12s infinite;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ANIMATION */
+@keyframes slide {
+    0%, 25%   { transform: translateX(0); }
+    30%, 55%  { transform: translateX(-100vw); }
+    60%, 85%  { transform: translateX(-200vw); }
+    100%      { transform: translateX(0); }
+}
+
+/* HERO TEXT */
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.hero-text h1 {
+    color: white;
+    font-size: 42px;
+}
+
+.hero-text p {
+    color: white;
+}
+
+/* BUTTON */
+.btn {
+    padding: 10px 20px;
+    background: #FFCC00;
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(135deg, #090040, #471396, #B13BFF, #FFCC00);
+    color: white;
+    padding: 40px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.footer h2 {
+    color: #FFCC00;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-box {
+    min-width: 200px;
+}
+
+</style>
+
+<!-- HERO -->
+<div class="slider">
+    <div class="slides">
+
+        <div class="slide">
+            <img src="{{ url_for('static', filename='images/hero1.png') }}">
+        </div>
+
+        <div class="slide">
+            <img src="{{ url_for('static', filename='images/hero2.png') }}">
+        </div>
+
+        <div class="slide">
+            <img src="{{ url_for('static', filename='images/hero3.png') }}">
+        </div>
+
+    </div>
+
+    <div class="hero-text">
+        <h1>🎓 Student Performance AI</h1>
+        <p>Analyze • Predict • Improve</p>
+
+        {% if session.get('user') %}
+            <a href="/dashboard" class="btn">🚀 Get Started</a>
+        {% else %}
+            <a href="/login" class="btn">🔐 Login</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <h2>EduPredict</h2>
+    <p>Smart Student Analysis Platform</p>
+
+    <div class="footer-grid">
+
+        <div class="footer-box">
+            <h4>📊 Features</h4>
+            <p>Analytics</p>
+            <p>AI Suggestions</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>⚙️ Tech</h4>
+            <p>Flask</p>
+            <p>ML Model</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>📞 Contact</h4>
+            <p>support@edupredict.com</p>
+        </div>
+
+    </div>
+
+    <p>© 2026 EduPredict</p>
+
+</footer>
+
+{% endblock %}

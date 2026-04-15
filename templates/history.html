@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+/* PAGE */
+body{
+    color:#8B0000; /* deep red text */
+}
+
+/* TABLE */
+.table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+.table th,.table td{
+    border:2px dashed #A3DC9A;
+    padding:12px;
+    text-align:center;
+}
+.table th{
+    background:#DEE791;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+/* CARD */
+.card{
+    padding:20px;
+    background:#FFF9BD;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* CHART SIZE */
+canvas{
+    width:100% !important;
+    height:300px !important;
+}
+
+/* STATUS COLORS */
+.pass{color:green;font-weight:bold;}
+.fail{color:red;font-weight:bold;}
+
+</style>
+
+<h2>📜 Student History Dashboard</h2>
+
+{% if empty %}
+<p style="color:red;">⚠️ No data available</p>
+{% else %}
+
+<!-- TABLE -->
+<table class="table">
+<tr>
+<th>Study</th>
+<th>Attendance</th>
+<th>Sleep</th>
+<th>Result</th>
+</tr>
+
+{% for row in data %}
+<tr>
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td class="{{ 'pass' if row[3]==1 else 'fail' }}">
+    {{ 'PASS' if row[3]==1 else 'FAIL' }}
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- CHART GRID -->
+<div class="grid">
+
+<!-- BAR CHART -->
+<div class="card">
+<h3>📊 Last Entry Performance</h3>
+<canvas id="barChart"></canvas>
+</div>
+
+<!-- PIE -->
+<div class="card">
+<h3>🥧 Pass vs Fail</h3>
+<canvas id="pieChart"></canvas>
+</div>
+
+<!-- DONUT -->
+<div class="card">
+<h3>⭕ Distribution</h3>
+<canvas id="donutChart"></canvas>
+</div>
+
+<!-- LINE -->
+<div class="card">
+<h3>📈 Study Trend</h3>
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+
+<!-- SUMMARY CARDS -->
+<div class="grid">
+
+<div class="card">
+<h3>💪 Strength</h3>
+<p>
+{% set last = data[-1] %}
+{% if last[1] > 80 %}
+High Attendance 📊
+{% elif last[0] > 4 %}
+Good Study Hours 📘
+{% else %}
+Needs Improvement ⚠️
+{% endif %}
+</p>
+</div>
+
+<div class="card">
+<h3>⚠️ Weakness</h3>
+<p>
+{% if last[2] < 5 %}
+Low Sleep 😴
+{% elif last[1] < 60 %}
+Low Attendance 📉
+{% else %}
+Balanced 👍
+{% endif %}
+</p>
+</div>
+
+<div class="card">
+<h3>💡 Suggestions</h3>
+<ul>
+{% if last[0] < 2 %}
+<li>Increase study hours</li>
+{% endif %}
+{% if last[1] < 75 %}
+<li>Improve attendance</li>
+{% endif %}
+{% if last[2] < 6 %}
+<li>Sleep more</li>
+{% endif %}
+{% if last[0]>=2 and last[1]>=75 and last[2]>=6 %}
+<li>Excellent performance 🎯</li>
+{% endif %}
+</ul>
+</div>
+
+</div>
+
+<!-- CHART SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+let last = [
+{{data[-1][0]}},
+{{data[-1][1]}},
+{{data[-1][2]}}
+];
+
+// BAR
+new Chart(barChart,{
+type:'bar',
+data:{
+labels:['Study','Attendance','Sleep'],
+datasets:[{
+data:last,
+backgroundColor:['#A3DC9A','#DEE791','#FFF9BD']
+}]
+}
+});
+
+// PIE
+new Chart(pieChart,{
+type:'pie',
+data:{
+labels:['Pass','Fail'],
+datasets:[{
+data:[
+{{data | selectattr(3,'equalto',1) | list | length}},
+{{data | selectattr(3,'equalto',0) | list | length}}
+],
+backgroundColor:['green','red']
+}]
+}
+});
+
+// DONUT
+new Chart(donutChart,{
+type:'doughnut',
+data:{
+labels:['Study','Attendance','Sleep'],
+datasets:[{
+data:last,
+backgroundColor:['#DEE791','#A3DC9A','orange']
+}]
+}
+});
+
+// LINE (TREND)
+new Chart(lineChart,{
+type:'line',
+data:{
+labels:[{% for row in data %}'{{loop.index}}',{% endfor %}],
+datasets:[{
+label:'Study Hours',
+data:[{% for row in data %}{{row[0]}},{% endfor %}],
+borderColor:'#A3DC9A',
+fill:false
+}]
+}
+});
+
+</script>
+
+{% endif %}
+
+{% endblock %}

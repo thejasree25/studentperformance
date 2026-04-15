@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.center-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+.card{
+    background:#72BAA9;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:none;
+}
+
+.btn{
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.edit-btn{
+    background:#6E1A37;
+    color:white;
+}
+
+.save-btn{
+    background:#AE2448;
+    color:white;
+    display:none;
+}
+</style>
+
+<div class="center-box">
+<div class="card">
+
+<h2>👤 Profile</h2>
+
+<form method="POST" action="/update_profile" id="profileForm">
+
+<input type="text" name="username" id="username" value="{{ user }}" disabled>
+<input type="email" value="{{ email }}" disabled>
+
+<button type="button" class="btn edit-btn" onclick="enableEdit()">Edit</button>
+<button type="submit" class="btn save-btn" id="saveBtn">Save</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+function enableEdit(){
+    document.getElementById("username").disabled = false;
+
+    document.querySelector(".edit-btn").style.display = "none";
+    document.getElementById("saveBtn").style.display = "block";
+}
+</script>
+
+{% endblock %}

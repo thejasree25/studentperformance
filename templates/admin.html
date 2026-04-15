@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Student Performance Analysis</h2>
+
+<form method="POST" action="/predict">
+
+<input name="study_hours" placeholder="Study Hours" required>
+<input name="attendance" placeholder="Attendance %" required>
+<input name="sleep_hours" placeholder="Sleep Hours" required>
+
+<input name="assignments" placeholder="Assignments %" required>
+<input name="previous_gpa" placeholder="Previous GPA" required>
+
+<select name="internet_access">
+    <option value="1">Internet Yes</option>
+    <option value="0">Internet No</option>
+</select>
+
+<select name="extracurricular">
+    <option value="1">Yes</option>
+    <option value="0">No</option>
+</select>
+
+<input name="family_income" placeholder="Family Income" required>
+
+<select name="parental_education">
+    <option value="1">Low</option>
+    <option value="5">High</option>
+</select>
+
+<select name="health_status">
+    <option value="1">Poor</option>
+    <option value="5">Good</option>
+</select>
+
+<input name="travel_time" placeholder="Travel Time" required>
+
+<select name="study_environment">
+    <option value="1">Poor</option>
+    <option value="5">Good</option>
+</select>
+
+<select name="motivation_level">
+    <option value="1">Low</option>
+    <option value="5">High</option>
+</select>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+<!-- RESULT -->
+{% if prediction is defined %}
+    {% if prediction == 1 %}
+        <h3 style="color:lightgreen;">✅ PASS</h3>
+    {% else %}
+        <h3 style="color:red;">⚠️ FAIL</h3>
+    {% endif %}
+{% endif %}
+
+<!-- CHATBOT -->
+<button onclick="chatbot()">Get Suggestions</button>
+
+<script>
+function chatbot(){
+    let study = document.querySelector("input[name='study_hours']").value;
+    let msg = "";
+
+    if(study < 2){
+        msg = "📉 Increase study hours to 4+ daily";
+    } else {
+        msg = "🔥 Good performance! Stay consistent";
+    }
+
+    alert(msg);
+}
+</script>
+
+</div>
+
+{% endblock %}

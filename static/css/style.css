@@ -1,0 +1,356 @@
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#121212;
+    color:#eee;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+
+.navbar h2{
+    font-size:22px;
+}
+
+.navbar a{
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.navbar a:hover{
+    color:#00c9ff;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+    background:linear-gradient(45deg,#00c9ff,#92fe9d);
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* ================= HERO ================= */
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    height:85vh;
+    text-align:center;
+}
+
+.hero img{
+    width:320px;
+    animation:float 3s ease-in-out infinite;
+}
+
+.hero-text h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.hero-text p{
+    margin-bottom:20px;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0);}
+}
+
+/* ================= FEATURES ================= */
+.features{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:40px 0;
+}
+
+.features .card{
+    width:200px;
+    text-align:center;
+}
+
+/* ================= CENTER BOX ================= */
+.center-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:rgba(0,0,0,0.5);
+    padding:25px;
+    border-radius:12px;
+    width:400px;
+    margin:auto;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    animation:fadeIn 0.5s ease;
+}
+
+.small-card{
+    width:320px;
+}
+
+.fade-in{
+    animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ================= INPUT ================= */
+input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:6px;
+    outline:none;
+}
+
+label{
+    display:block;
+    text-align:left;
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard{
+    display:flex;
+    min-height:90vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:#111;
+    padding:20px;
+    box-shadow:2px 0 10px rgba(0,0,0,0.5);
+}
+
+.sidebar button{
+    width:100%;
+    margin:10px 0;
+    padding:12px;
+    background:linear-gradient(45deg,#00c9ff,#92fe9d);
+    border:none;
+    border-radius:8px;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar button:hover{
+    transform:scale(1.05);
+}
+
+/* CONTENT */
+.content{
+    flex:1;
+    padding:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.section{
+    display:none;
+    width:100%;
+    max-width:600px;
+}
+
+.section.active{
+    display:block;
+}
+
+/* ================= CHARTS ================= */
+canvas{
+    margin:20px auto;
+    max-width:500px;
+}
+
+/* ================= RESULTS ================= */
+.pass{
+    color:#00ff9f;
+    font-size:20px;
+    margin-top:10px;
+}
+
+.fail{
+    color:#ff4d4d;
+    font-size:20px;
+    margin-top:10px;
+}
+
+/* ================= CHATBOT ================= */
+.suggestions{
+    background:#222;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px;
+}
+
+/* ================= PROFILE ================= */
+.avatar{
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+/* ================= TABLE ================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    padding:10px;
+    border-bottom:1px solid #444;
+}
+
+th{
+    background:#222;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    text-align:center;
+    padding:15px;
+    background:black;
+    margin-top:30px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+    .hero{
+        flex-direction:column;
+    }
+
+    .dashboard{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        display:flex;
+        overflow-x:auto;
+    }
+
+    .sidebar button{
+        flex:1;
+    }
+}
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#000;
+}
+
+/* DASHBOARD */
+.dashboard{
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#111;
+padding:20px;
+}
+
+.sidebar button{
+width:100%;
+margin:10px 0;
+padding:12px;
+background:#00c9ff;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+/* CONTENT */
+.content{
+flex:1;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:#222;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+}
+
+/* INPUT */
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:none;
+}
+
+/* BUTTON */
+.btn{
+background:#00c9ff;
+padding:10px;
+border:none;
+border-radius:5px;
+color:white;
+}
+
+/* RESULT */
+.pass{color:#00ff9f;}
+.fail{color:#ff4d4d;}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+body{
+    background:linear-gradient(135deg,#28396C,#F0FFC2);
+}
+
+/* CENTER */
+.center-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+/* CARD */
+.card{
+    background:#EAE6BC;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.card h2{
+    color:#28396C;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:10px;
+    background:#28396C;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#1c2a52;
+}
+
+p{
+    margin-top:10px;
+}
+
+a{
+    color:#28396C;
+    font-weight:bold;
+}
+</style>
+
+<div class="center-box">
+    <div class="card small-card">
+        <h2>📝 Register</h2>
+
+        <form method="POST">
+            <input name="username" placeholder="Username" required>
+            <input name="email" placeholder="Email" required>
+            <input name="password" type="password" placeholder="Password" required>
+
+            <button class="btn">Register</button>
+        </form>
+
+        <p>Already have account? <a href="/login">Login</a></p>
+    </div>
+</div>
+
+{% endblock %}
